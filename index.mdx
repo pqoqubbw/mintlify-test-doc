@@ -1,20 +1,77 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: D2 diagrams test
+description: Temporary page to exercise native D2 rendering. Delete after testing.
 ---
 
-Replace `/images/checks-passed.png` with any image that exists in your docs repo.
+test text here
 
-<Tree>
-  <Tree.Folder name="app" defaultOpen>
-    <Tree.File name="layout.tsx" highlight />
-    <Tree.File name="page.tsx" />
-    <Tree.File name="global.css" />
-  </Tree.Folder>
-  <Tree.Folder name="lib" highlight>
-    <Tree.File name="utils.ts" />
-    <Tree.File name="db.ts" />
-  </Tree.Folder>
-  <Tree.File name="package.json" />
-  <Tree.File name="tsconfig.json" />
-</Tree>
+<CodeGroup>
+  ```python Python expandable theme={null}
+  import os
+  from openai import OpenAI
+
+  client = OpenAI(
+      base_url="https://api.tokenfactory.nebius.com/v1/",
+      api_key=os.environ.get("NEBIUS_API_KEY")
+  )
+
+  response = client.chat.completions.create(
+      model="deepseek-ai/DeepSeek-R1-0528",
+      messages=[
+          {
+              "role": "system",
+              "content": """You are a helpful assistant"""
+          },
+          {
+              "role": "user",
+              "content": [
+                  {
+                      "type": "text",
+                      "text": """hello"""
+                  }
+              ]
+          }
+      ]
+  )
+
+  print(response.to_json())
+  ```
+
+  ```javascript JavaScript expandable theme={null}
+  const OpenAI = require('openai');
+
+  const client = new OpenAI({
+      baseURL: 'https://api.tokenfactory.nebius.com/v1/',
+      apiKey: process.env.NEBIUS_API_KEY,
+  });
+
+  client.chat.completions.create({
+      "model": "deepseek-ai/DeepSeek-R1-0528",
+      "messages": [
+          {
+              "role": "system",
+              "content": "You are a helpful assistant"
+          },
+          {
+              "role": "user",
+              "content": [
+                  {
+                      "type": "text",
+                      "text": "hello"
+                  }
+              ]
+          }
+      ]
+  })
+      .then((response) => console.log(response));
+  ```
+
+  ```bash cURL expandable theme={null}
+  curl 'https://api.tokenfactory.nebius.com/v1/chat/completions' \
+      -X 'POST' \
+      -H 'Content-Type: application/json' \
+      -H 'Accept: */*' \
+      -H "Authorization: Bearer $NEBIUS_API_KEY" \
+      --data-binary '{"model":"deepseek-ai/DeepSeek-R1-0528","messages":[{"role":"system","content":"You are a helpful assistant"},{"role":"user","content":[{"type":"text","text":"hello"}]}]}'
+  ```
+</CodeGroup>
